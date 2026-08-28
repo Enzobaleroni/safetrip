@@ -201,18 +201,3 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 }
-
-class ThemeControllerScope extends InheritedNotifier<ThemeController> {
-  const ThemeControllerScope({
-    super.key,
-    required ThemeController controller,
-    required super.child,
-  }) : super(notifier: controller);
-
-  static ThemeController of(BuildContext context) {
-    final scope =
-    context.dependOnInheritedWidgetOfExactType<ThemeControllerScope>();
-    assert(scope != null, 'ThemeControllerScope não encontrado');
-    return scope!.notifier!;
-  }
-}
